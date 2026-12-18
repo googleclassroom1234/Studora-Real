@@ -64,7 +64,25 @@ h2{font-size:22px;font-weight:600;margin:0 0 4px}h3{font-size:15px;font-weight:6
 </head>
 <body>
 <div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const sb = supabase.createClient(
+  "https://olmlxqltwtredvgakksm.supabase.co",
+  "sb_publishable_i8nDZPcPCYih4lq4jYic1A_REZmlouD"
+);
+
+(async () => {
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    console.error("Supabase error:", error);
+    return;
+  }
+
+  console.log("Supabase connected!");
+  console.log("Session:", data.session);
+})();
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLANS=[
 {k:'Free',tag:'For students trying Studora.',m:0,y:null,f:['10 AI messages per day','3 document uploads per month','Basic AI Tutor','Create flashcards','Basic notes','3 practice tests per month','Limited study planner']},
